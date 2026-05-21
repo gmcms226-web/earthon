@@ -1,0 +1,353 @@
+/* ==========================================
+   [공통] 00. DESIGN SYSTEM VARIABLES
+   ========================================== */
+   :root {
+    --c-dark: #1c1a17;
+    --c-primary: #28402a;
+    --c-medium: #3b5e3a;
+    --c-sage: #7c9b6e;
+    --c-accent: #c05c28;
+    --c-accent2: #dd9466;
+    --c-cream: #ece6d4;
+    --c-bg: #f3eddf;
+    --c-white: #ffffff;
+    --c-text: #1c1a17;
+    --c-muted: #6b6b5c;
+    --c-border: #d4cdb8;
+    --font-kr: 'GmarketSansMedium', 'Apple SD Gothic Neo', sans-serif;
+    --font-en: 'Montserrat', sans-serif;
+    --max-w: 1440px;
+    --px: clamp(40px, 10vw, 160px);
+    --sec-y: clamp(80px, 10vw, 130px);
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --r-full: 999px;
+    --sh-sm: 0 2px 8px rgba(0, 0, 0, .06);
+}
+
+/* ==========================================
+   [공통] GLOBAL RESET
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   [공통] HEADER & NAVIGATION 영역 스타일
+   ========================================== */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    z-index: 1000;
+    background-color: var(--c-primary);
+    transition: background-color 0.3s var(--ease);
+    display: flex;
+    align-items: center;
+}
+
+.site-header.scrolled {
+    background-color: var(--c-dark) !important;
+    box-shadow: var(--sh-sm);
+}
+
+.header-container {
+    width: 100%;
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 var(--px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-logo .logo-text {
+    font-family: var(--font-kr);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--c-white);
+    letter-spacing: 1px;
+}
+
+.header-logo .logo-highlight {
+    color: var(--c-accent);
+}
+
+.header-logo a {
+    text-decoration: none;
+}
+
+.header-right-group {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 32px;
+}
+
+.nav-link {
+    font-family: var(--font-kr);
+    color: var(--c-white);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    position: relative;
+    padding: 8px 0;
+}
+
+.nav-link.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--c-accent);
+}
+
+.btn-cta-nav {
+    font-family: var(--font-kr);
+    background-color: var(--c-accent);
+    color: var(--c-dark);
+    padding: 12px 28px;
+    border-radius: var(--r-full);
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.25s var(--ease);
+}
+
+.btn-cta-nav:hover {
+    background-color: var(--c-white) !important;
+    cursor: pointer;
+}
+
+/* ★ [교정 완료] 데스크톱 기본 상태: 햄버거 버튼 완전 은닉 처리 */
+.hamburger-btn {
+    display: none;
+}
+
+/* ==========================================
+   [공통] 07. FOOTER 영역 스타일
+   ========================================== */
+.site-footer {
+    width: 100%;
+    background-color: #1c1a17;
+    padding: 80px 0 40px 0;
+    position: relative;
+    z-index: 10;
+}
+
+.site-footer .footer-container {
+    width: 100%;
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 var(--px);
+}
+
+.site-footer .footer-top-grid {
+    display: grid;
+    grid-template-columns: 2.2fr 1fr 1fr 1.2fr;
+    gap: 40px;
+    width: 100%;
+    align-items: flex-start;
+}
+
+.site-footer .footer-info-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.site-footer .footer-logo {
+    font-family: var(--font-kr);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+}
+.site-footer .footer-logo .logo-white {
+    color: #ffffff;
+}
+.site-footer .footer-logo .logo-brown {
+    color: #c05c28;
+}
+
+.site-footer .footer-desc {
+    font-family: var(--font-kr);
+    font-size: 14px;
+    color: #ffffff;
+    opacity: 0.4;
+    line-height: 1.7;
+    margin: 0 0 28px 0;
+}
+
+.site-footer .footer-sns-links {
+    display: flex;
+    gap: 10px;
+}
+.site-footer .footer-sns-links a {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    opacity: 0.6;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.25s var(--ease);
+}
+.site-footer .footer-sns-links a:hover {
+    cursor: pointer;
+    background-color: #c05c28;
+    border-color: #c05c28;
+    color: #1c1a17;
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+.site-footer .footer-links-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.site-footer .footer-menu-title {
+    font-family: var(--font-kr);
+    font-size: 15px;
+    font-weight: 500;
+    color: #ffffff;
+    letter-spacing: 1px;
+    margin: 0 0 24px 0;
+}
+
+.site-footer .footer-menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.site-footer .footer-menu-list a {
+    font-family: var(--font-kr);
+    font-size: 14px;
+    color: #ffffff;
+    opacity: 0.4;
+    text-decoration: none;
+    transition: opacity 0.2s ease, color 0.2s ease;
+    display: inline-block;
+}
+
+.site-footer .footer-menu-list a:hover {
+    opacity: 1;
+    color: #c05c28;
+}
+
+.site-footer .contact-meta-list a {
+    opacity: 0.6;
+}
+
+.site-footer .footer-divider-line {
+    width: 100%;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.05);
+    margin: 60px 0 30px 0;
+}
+
+.site-footer .footer-bottom-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.site-footer .copyright-text {
+    font-family: var(--font-kr);
+    font-size: 13px;
+    color: #ffffff;
+    opacity: 0.3;
+}
+
+.site-footer .footer-slogan-text {
+    font-family: var(--font-kr);
+    font-size: 13px;
+    color: #ffffff;
+    opacity: 0.3;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.site-footer .slogan-leaf-icon {
+    font-size: 11px;
+    color: #7c9b6e;
+}
+
+/* ==========================================
+   [공통] RESPONSIVE MEDIA QUERIES (반응형 모바일 분기점)
+   ========================================== */
+@media screen and (max-width: 768px) {
+    /* 모바일 스크린 크기 진입 시 PC용 우측 헤더 그룹 일시 은닉 */
+    .site-header .header-right-group {
+        display: none !important;
+    }
+    
+    /* 숨겨져 있던 3줄 햄버거 버튼 제어부 복원 장착 */
+    .site-header .hamburger-btn {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        width: 24px !important;
+        height: 18px !important;
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+        cursor: pointer !important;
+        z-index: 1001 !important;
+    }
+    
+    /* 햄버거 버튼 내부의 흰색 정밀 3줄 라인 드로잉 */
+    .site-header .hamburger-btn .hamburger-line {
+        display: block !important;
+        width: 100% !important;
+        height: 2px !important;
+        background-color: var(--c-white) !important;
+        transition: transform 0.3s ease, opacity 0.3s ease !important;
+    }
+
+    /* 푸터 모바일 밸런스 패딩 조정 */
+    .site-footer {
+        padding: 60px 0 40px 0;
+    }
+    .site-footer .footer-top-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px 24px;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .site-footer .footer-top-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+    .site-footer .footer-divider-line {
+        margin: 40px 0 24px 0;
+    }
+    .site-footer .footer-bottom-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}
